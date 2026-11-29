@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romina Pacasi · Desarrolladora Full Stack</title>
+<meta name="description" content="Portafolio de Romina Pacasi Tiñini, desarrolladora Full Stack con Node.js, React, TypeScript y PHP/Laravel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf9; --surface: #ffffff; --text: #1c1917; --muted: #57534e;
+    --border: #e7e5e4; --accent: #7c3aed; --accent-soft: #ede9fe; --chip: #f5f5f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0a09; --surface: #1c1917; --text: #f5f5f4; --muted: #a8a29e;
+      --border: #292524; --accent: #a78bfa; --accent-soft: #2e1065; --chip: #292524;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  nav .logo { font-weight: 700; color: var(--text); }
+  nav ul { display: flex; gap: 20px; list-style: none; }
+  nav ul a { color: var(--muted); font-size: 14px; font-weight: 500; }
+
+  header { padding: 72px 0 56px; }
+  header .wrap { display: flex; gap: 40px; align-items: center; }
+  header img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent-soft); flex-shrink: 0; }
+  .badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin-bottom: 8px; }
+  .role { font-size: 20px; color: var(--muted); margin-bottom: 16px; }
+  header p { max-width: 560px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .btn { display: inline-block; padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { text-decoration: none; opacity: .9; }
+
+  section { padding: 48px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 26px; margin-bottom: 24px; }
+  .note { color: var(--muted); font-size: 14px; margin: -12px 0 24px; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .card h3 { font-size: 16px; margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { background: var(--chip); font-size: 13px; padding: 4px 10px; border-radius: 6px; }
+
+  .projects { display: grid; gap: 20px; }
+  .project h3 { font-size: 19px; margin-bottom: 4px; }
+  .project .meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .project p { margin-bottom: 12px; }
+  .project ul { margin: 0 0 16px 20px; color: var(--muted); }
+  .project li { margin-bottom: 4px; }
+
+  .timeline { display: grid; gap: 20px; }
+  .item { display: grid; grid-template-columns: 160px 1fr; gap: 16px; }
+  .item .when { color: var(--muted); font-size: 14px; font-weight: 500; }
+  .item h3 { font-size: 17px; }
+  .item .where { color: var(--accent); font-weight: 500; margin-bottom: 6px; }
+  .item ul { margin-left: 20px; color: var(--muted); }
+
+  .contact { text-align: center; }
+  .contact p { color: var(--muted); margin-bottom: 20px; }
+  .contact .actions { justify-content: center; }
+  footer { text-align: center; padding: 32px 0; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 680px) {
+    nav ul { display: none; }
+    header { padding: 40px 0; }
+    header .wrap { flex-direction: column; text-align: center; gap: 24px; }
+    header img { width: 140px; height: 140px; }
+    .actions { justify-content: center; }
+    .item { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Romina Pacasi</a>
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="sobre-mi">
+  <div class="wrap">
+    <img src="foto.jpg" alt="Foto de Romina Pacasi">
+    <div>
+      <span class="badge">Disponible para nuevas oportunidades</span>
+      <h1>Romina Karen Pacasi Tiñini</h1>
+      <div class="role">Desarrolladora Full Stack · La Paz, Bolivia</div>
+      <p>Licenciada en Informática con mención en Ingeniería de Sistemas y más de 1,5 años de experiencia. Desarrollo APIs REST con Node.js y Laravel e interfaces con React y TypeScript para productos que están en producción, siempre con pruebas automatizadas y revisión de código.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:romina00pt@gmail.com">Contáctame</a>
+        <a class="btn" href="https://github.com/rkpacasi24" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Descargar CV</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="habilidades">
+  <div class="wrap">
+    <h2>Habilidades</h2>
+    <div class="skills">
+      <div class="card">
+        <h3>Backend</h3>
+        <div class="chips"><span>Node.js</span><span>Express</span><span>PHP</span><span>Laravel</span><span>APIs REST</span><span>JWT</span><span>Joi</span><span>Sequelize</span></div>
+      </div>
+      <div class="card">
+        <h3>Frontend</h3>
+        <div class="chips"><span>React</span><span>TypeScript</span><span>JavaScript</span><span>HTML / CSS</span><span>Material UI</span><span>Tailwind CSS</span><span>Zustand</span><span>Electron</span><span>i18next</span></div>
+      </div>
+      <div class="card">
+        <h3>Bases de datos</h3>
+        <div class="chips"><span>MySQL / MariaDB</span><span>PostgreSQL</span><span>DynamoDB</span><span>SQLite</span></div>
+      </div>
+      <div class="card">
+        <h3>Nube, testing y herramientas</h3>
+        <div class="chips"><span>AWS Lambda</span><span>Docker</span><span>Nginx</span><span>Playwright</span><span>Git / GitHub</span><span>Jira</span><span>Scrum</span><span>Desarrollo con agentes de IA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <h2>Proyectos</h2>
+    <p class="note">Proyectos profesionales en los que participé. El código es privado de la empresa; aquí resumo mi aporte.</p>
+    <div class="projects">
+
+      <article class="card project">
+        <h3>Sistema de gestión de gimnasios · usado por 4 gimnasios</h3>
+        <div class="meta">Full Stack · Node.js · Express · React · TypeScript · Electron · MariaDB · SQLite · Playwright</div>
+        <p>Producto con dos versiones: una app web (SaaS) y una app de escritorio que funciona sin internet. Gestiona clientes, planes, ventas, caja, turnos del personal y control de acceso.</p>
+        <ul>
+          <li>Desarrollé de punta a punta el <strong>cobro en cuotas</strong>: modelo de datos, cálculo del cronograma, venta, pago y anulación de cuotas, y consulta de deudas en el control de acceso.</li>
+          <li>Mejoré el <strong>reconocimiento facial</strong> del control de acceso: detección de rostros duplicados al registrar y reconocimiento por centroides dentro de la base de datos.</li>
+          <li>Implementé horarios de planes por día de la semana y reglas de negocio, como no permitir borrar productos ya vendidos.</li>
+          <li>Escribí y mantuve <strong>pruebas E2E con Playwright</strong> de la API y de las pantallas, ejecutadas en CI.</li>
+        </ul>
+      </article>
+
+      <article class="card project">
+        <h3>LightPath · plataforma de cursos (LMS)</h3>
+        <div class="meta">Full Stack · Node.js · Express · PostgreSQL · React · TypeScript · Material UI · Tailwind</div>
+        <p>Plataforma educativa con roles de administrador, docente y estudiante.</p>
+        <ul>
+          <li>Participé desde el inicio: base del frontend en React + TypeScript, login con JWT y esquema de usuarios y roles.</li>
+          <li>Desarrollé los módulos de cursos, lecciones, docentes, estudiantes e inscripciones, tanto la API como las pantallas.</li>
+          <li>Implementé middlewares, validación de errores, traducciones (i18n) y una prueba de concepto de quizzes.</li>
+        </ul>
+      </article>
+
+      <article class="card project">
+        <h3>Sistema de gestión de eventos y tickets</h3>
+        <div class="meta">Backend · Node.js · AWS Lambda · DynamoDB · React</div>
+        <p>API serverless para organizar eventos y vender entradas.</p>
+        <ul>
+          <li>Implementé el login por roles y el CRUD de eventos, áreas y tipos de entrada, con paginación y cambios de estado.</li>
+          <li>Usé una arquitectura con command bus y handlers sobre AWS Lambda y DynamoDB, que también se puede ejecutar en local.</li>
+        </ul>
+      </article>
+
+      <article class="card project">
+        <h3>OpenMundo · LMS de idiomas</h3>
+        <div class="meta">PHP · Laravel · React Native Web · Expo</div>
+        <ul>
+          <li>Desarrollé endpoints CRUD de grupos dentro de programas y un comando para generar reservas de clases en Laravel.</li>
+          <li>Construí microfrontends del panel del estudiante: el widget de próxima clase en vivo y el onboarding.</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <h2>Experiencia y formación</h2>
+    <div class="timeline">
+      <div class="item">
+        <div class="when">Mar 2025 – Nov 2026</div>
+        <div>
+          <h3>Desarrolladora Full Stack</h3>
+          <div class="where">BtSoft</div>
+          <ul>
+            <li>Desarrollé funcionalidades de backend y frontend para varios productos (gimnasios, LMS, eventos).</li>
+            <li>Trabajé en equipo ágil con Jira, pull requests con revisión de código y pruebas automatizadas.</li>
+            <li>Fui tutora en un bootcamp interno de programación básica de 3 meses con 12 estudiantes.</li>
+            <li>Contribuí a una herramienta interna con agentes de IA que lleva un ticket de Jira hasta un pull request revisado, e integré en ella las pruebas E2E.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">2019 – 2024</div>
+        <div>
+          <h3>Licenciada en Informática, mención Ingeniería de Sistemas</h3>
+          <div class="where">Universidad Mayor de San Andrés (UMSA)</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">Idiomas</div>
+        <div>
+          <h3>Español nativo · Inglés intermedio (B1)</h3>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">Cursos</div>
+        <div>
+          <h3>Formación complementaria</h3>
+          <div class="where">Fernando Herrera · DevTalles / Udemy</div>
+          <ul>
+            <li>React: De cero a experto</li>
+            <li>Node.js: De cero a experto</li>
+            <li>TypeScript: Tu completa guía y manual de mano</li>
+            <li>Docker: Guía práctica para desarrolladores</li>
+            <li>Principios SOLID y Clean Code</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <h2>¿Trabajamos juntos?</h2>
+    <p>Busco oportunidades como desarrolladora Frontend, Backend o Full Stack.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:romina00pt@gmail.com">romina00pt@gmail.com</a>
+      <a class="btn" href="https://github.com/rkpacasi24" target="_blank" rel="noopener">github.com/rkpacasi24</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Romina Pacasi Tiñini</footer>
+
+</body>
+</html>
