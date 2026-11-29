@@ -170,42 +170,29 @@
       <article class="card project">
         <h3>Sistema de gestión de gimnasios · usado por 4 gimnasios</h3>
         <div class="meta">Full Stack · Node.js · Express · React · TypeScript · Electron · MariaDB · SQLite · Playwright</div>
-        <p>Producto con dos versiones: una app web (SaaS) y una app de escritorio que funciona sin internet. Gestiona clientes, planes, ventas, caja, turnos del personal y control de acceso.</p>
+        <p>Producto con dos versiones: una app web (SaaS) y una app de escritorio que funciona sin internet.</p>
         <ul>
-          <li>Desarrollé de punta a punta el <strong>cobro en cuotas</strong>: modelo de datos, cálculo del cronograma, venta, pago y anulación de cuotas, y consulta de deudas en el control de acceso.</li>
-          <li>Mejoré el <strong>reconocimiento facial</strong> del control de acceso: detección de rostros duplicados al registrar y reconocimiento por centroides dentro de la base de datos.</li>
-          <li>Implementé horarios de planes por día de la semana y reglas de negocio, como no permitir borrar productos ya vendidos.</li>
-          <li>Escribí y mantuve <strong>pruebas E2E con Playwright</strong> de la API y de las pantallas, ejecutadas en CI.</li>
+          <li>Realicé la <strong>migración completa del sistema a un monorepo unificado</strong> (backend y frontend): una sola base de código para la versión web y la de escritorio, con soporte para varias empresas.</li>
+          <li>Desarrollé funcionalidades en todos los módulos: clientes y planes, ventas y cobros (incluido el pago en cuotas), caja y gastos, control de acceso, turnos del personal, usuarios y roles, configuración y reportes.</li>
+          <li>Mejoré el <strong>control de acceso por reconocimiento facial</strong> de clientes y personal: detección de rostros duplicados y un reconocimiento más fácil de mantener.</li>
+          <li>Escribí <strong>pruebas E2E con Playwright</strong> para la API y las pantallas, ejecutadas en CI.</li>
         </ul>
       </article>
 
       <article class="card project">
-        <h3>LightPath · plataforma de cursos (LMS)</h3>
-        <div class="meta">Full Stack · Node.js · Express · PostgreSQL · React · TypeScript · Material UI · Tailwind</div>
-        <p>Plataforma educativa con roles de administrador, docente y estudiante.</p>
+        <h3>Plataformas educativas (LMS)</h3>
+        <div class="meta">Full Stack · Node.js · Express · PostgreSQL · PHP · Laravel · React · TypeScript</div>
         <ul>
-          <li>Participé desde el inicio: base del frontend en React + TypeScript, login con JWT y esquema de usuarios y roles.</li>
-          <li>Desarrollé los módulos de cursos, lecciones, docentes, estudiantes e inscripciones, tanto la API como las pantallas.</li>
-          <li>Implementé middlewares, validación de errores, traducciones (i18n) y una prueba de concepto de quizzes.</li>
+          <li>Participé desde el inicio de una plataforma de cursos en línea: base del frontend, inicio de sesión, usuarios y roles.</li>
+          <li>Desarrollé módulos de cursos, lecciones, docentes, estudiantes, inscripciones, grupos y reservas de clases, en la API y en la interfaz.</li>
         </ul>
       </article>
 
       <article class="card project">
-        <h3>Sistema de gestión de eventos y tickets</h3>
-        <div class="meta">Backend · Node.js · AWS Lambda · DynamoDB · React</div>
-        <p>API serverless para organizar eventos y vender entradas.</p>
+        <h3>Sistema de eventos y venta de entradas</h3>
+        <div class="meta">Backend · Node.js · AWS Lambda · DynamoDB</div>
         <ul>
-          <li>Implementé el login por roles y el CRUD de eventos, áreas y tipos de entrada, con paginación y cambios de estado.</li>
-          <li>Usé una arquitectura con command bus y handlers sobre AWS Lambda y DynamoDB, que también se puede ejecutar en local.</li>
-        </ul>
-      </article>
-
-      <article class="card project">
-        <h3>OpenMundo · LMS de idiomas</h3>
-        <div class="meta">PHP · Laravel · React Native Web · Expo</div>
-        <ul>
-          <li>Desarrollé endpoints CRUD de grupos dentro de programas y un comando para generar reservas de clases en Laravel.</li>
-          <li>Construí microfrontends del panel del estudiante: el widget de próxima clase en vivo y el onboarding.</li>
+          <li>Login por roles y gestión de eventos, áreas y tipos de entrada en una arquitectura serverless.</li>
         </ul>
       </article>
 
@@ -223,7 +210,7 @@
           <h3>Desarrolladora Full Stack</h3>
           <div class="where">BtSoft</div>
           <ul>
-            <li>Desarrollé funcionalidades de backend y frontend para varios productos (gimnasios, LMS, eventos).</li>
+            <li>Desarrollé funcionalidades de backend y frontend para varios productos: gimnasios, plataformas educativas y eventos.</li>
             <li>Trabajé en equipo ágil con Jira, pull requests con revisión de código y pruebas automatizadas.</li>
             <li>Fui tutora en un bootcamp interno de programación básica de 3 meses con 12 estudiantes.</li>
             <li>Contribuí a una herramienta interna con agentes de IA que lleva un ticket de Jira hasta un pull request revisado, e integré en ella las pruebas E2E.</li>
